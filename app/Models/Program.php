@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Enums\DegreeLevel;
+use App\Enums\Language;
+use App\Enums\TargetGender;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +22,9 @@ class Program extends Model
     {
         return [
             'has_language_prep' => 'boolean',
+            'degree_level' => DegreeLevel::class,
+            'target_gender' => TargetGender::class,
+            'language' => Language::class,
         ];
     }
 }
