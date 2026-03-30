@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\UniversityCategory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+#[Fillable([
+    'name', 'slug', 'city', 'link_map', 'logo', 'description', 
+    'website_url', 'instagram_url', 'twitter_url', 'ppmi_instagram_url',
+    'is_active', 'is_featured', 'global_rank', 'country_rank', 
+    'rank_source', 'category', 'requires_mahram', 'has_language_program'
+])]
+
+class University extends Model
+{
+    use HasFactory;
+
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+            'is_featured' => 'boolean',
+            'requires_mahram' => 'boolean',
+            'has_language_program' => 'boolean',
+            'global_rank' => 'integer',
+            'country_rank' => 'integer',
+            'category' => UniversityCategory::class,
+        ];
+    }
+
+    public function getLogoUrlAttribute(): string
+    {
+        return $this->logo 
+            ? asset('storage/' . $this->logo) 
+            : 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=random';
+    }
+}
