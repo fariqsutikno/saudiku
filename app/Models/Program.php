@@ -5,9 +5,11 @@ namespace App\Models;
 use App\Enums\DegreeLevel;
 use App\Enums\Language;
 use App\Enums\TargetGender;
+use App\Models\Faculty;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'faculty_id', 'name', 'description', 'has_language_prep', 
@@ -26,5 +28,10 @@ class Program extends Model
             'target_gender' => TargetGender::class,
             'language' => Language::class,
         ];
+    }
+
+    public function faculty(): BelongsTo
+    {
+        return $this->belongsTo(Faculty::class);
     }
 }
