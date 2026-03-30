@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\PostStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -22,6 +23,7 @@ class Post extends Model
             'is_featured' => 'boolean',
             'view_count' => 'integer',
             'published_at' => 'datetime',
+            'status' => PostStatus::class,
         ];
     }
 }
