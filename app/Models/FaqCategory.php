@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable(['name', 'slug', 'sort_order', 'is_active'])]
+
 class FaqCategory extends Model
 {
     use HasFactory;
