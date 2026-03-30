@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use App\Enums\PostStatus;
+use App\Models\User;
+use App\Models\PostCategory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'author_id', 'post_category_id', 'title', 'slug', 'thumbnail', 
@@ -25,5 +28,15 @@ class Post extends Model
             'published_at' => 'datetime',
             'status' => PostStatus::class,
         ];
+    }
+
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'author_id');
+    }
+    
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(PostCategory::class, 'post_category_id');
     }
 }
