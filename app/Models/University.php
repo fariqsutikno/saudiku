@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use App\Enums\UniversityCategory;
+use App\Models\Faculty;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'name', 'slug', 'city', 'link_map', 'logo', 'description', 
@@ -29,6 +31,16 @@ class University extends Model
             'country_rank' => 'integer',
             'category' => UniversityCategory::class,
         ];
+    }
+
+    public function faculties(): HasMany
+    {
+        return $this->hasMany(Faculty::class);
+    }
+
+    public function faculties(): HasMany
+    {
+        return $this->hasMany(Faculty::class);
     }
 
     public function getLogoUrlAttribute(): string
