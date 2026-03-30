@@ -1,0 +1,4 @@
+[mcp_servers.laravel-boost]
+command = "php"
+args = ["artisan", "boost:mcp"]
+cwd = "/mnt/76aabd03-195c-4136-b2df-119090903720/Project/saudiku/saudiku/saudiku"
