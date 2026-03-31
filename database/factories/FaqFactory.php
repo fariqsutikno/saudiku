@@ -35,6 +35,7 @@ class FaqFactory extends Factory
             'question' => $selected ? $selected['q'] : (fake()->sentence(8) . '?'),
             'answer' => $selected ? $selected['a'] : fake()->paragraph(3),
             'is_active' => true,
+            'sort_order' => fake()->unique()->numberBetween(0, 50),
         ];
     }
 
