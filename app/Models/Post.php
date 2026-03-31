@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Str;
 
 #[Fillable([
     'author_id', 'post_category_id', 'title', 'slug', 'thumbnail', 
@@ -59,5 +60,20 @@ class Post extends Model
     {
         return $this->status === 'published'
             && $this->published_at?->isFuture();
+    }
+
+    public function getMetaTitleAttribute(): string
+    {
+        return $this->attributes['meta_title'] ?? $this->title;
+    }
+
+    public function getMetaDescriptionAttribute(): string
+    {
+        return $this->attributes['meta_description'] ?? Str::limit(strip_tags($this->excerpt ?? $this->content), 160);
+    }
+    
+    public function getOgImage(): string
+    {
+        return $this->thumbnail ? asset('storage/' . $this->thumbnail) : asset('images/default-og.jpg');
     }
 }
