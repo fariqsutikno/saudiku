@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
 
 
@@ -21,6 +22,11 @@ class Scholarship extends Model
             'deadline' => 'date',
             'is_archived' => 'boolean',
         ];
+    }
+
+    public function universities(): BelongsToMany
+    {
+        return $this->belongsToMany(University::class, 'scholarship_university')->withTimestamps();
     }
 
     public function getStatusPendaftaranAttribute(): string
