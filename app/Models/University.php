@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Enums\UniversityCategory;
 use App\Models\Faculty;
 use App\Models\Scholarship;
+use App\Models\UniversityFacility;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -43,6 +45,18 @@ class University extends Model
     public function scholarships(): BelongsToMany
     {
         return $this->belongsToMany(Scholarship::class)->withTimestamps();
+    }
+
+    public function favoritedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'university_favorites')->withTimestamps();
+    }
+
+    public function facilities(): BelongsToMany
+    {
+        return $this->belongsToMany(UniversityFacility::class, 'facility_university')
+                    ->withPivot('description')
+                    ->withTimestamps();
     }
 
     public function getLogoUrlAttribute(): string
