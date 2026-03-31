@@ -30,12 +30,15 @@ class ServiceFactory extends Factory
             'Penjemputan Bandara King Khalid',
         ];
 
-        $title = fake()->unique()->randomElement($services);
+        $isCustom = fake()->boolean(80);
+        $title = $isCustom 
+            ? fake()->randomElement($services) 
+            : (fake()->randomElement(['Layanan ', 'Jasa ', 'Bantuan ']) . fake()->words(3, true));
 
         return [
             'service_category_id' => ServiceCategory::factory(),
             'title' => $title,
-            'slug' => Str::slug($title . '-' . Str::random(4)),
+            'slug' => Str::slug($title . '-' . Str::lower(Str::random(5))),
             'excerpt' => fake()->sentence(12),
             'description' => fake()->paragraphs(5, true),
             'price' => fake()->randomElement([50000, 100000, 250000, 500000, 1500000, 2500000]),
@@ -50,18 +53,23 @@ class ServiceFactory extends Factory
 
     public function bundle(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'title' => fake()->randomElement([
+        return $this->state(function (array $attributes) {
+            $bundleTitle = fake()->randomElement([
                 'Paket Lengkap S1 Universitas Islam Madinah',
                 'Bundling Terjemah + Legalisir Ijazah',
                 'Paket Persiapan Beasiswa King Saud University',
                 'Bundling Visa Mahasiswa + Penjemputan Bandara',
-            ]),
-            'is_starting_price' => true,
-            'price' => fake()->randomElement([3500000, 5000000, 7500000]),
-            'price_note' => 'per paket',
-            'is_featured' => true,
-        ]);
+            ]);
+
+            return [
+                'title' => $bundleTitle,
+                'slug' => Str::slug($bundleTitle . '-' . Str::lower(Str::random(5))),
+                'is_starting_price' => true,
+                'price' => fake()->randomElement([3500000, 5000000, 7500000]),
+                'price_note' => 'per paket',
+                'is_featured' => true,
+            ];
+        });
     }
 
     /**

@@ -33,14 +33,18 @@ class ResourceFactory extends Factory
             'Panduan Legalisir Ijazah Kemenkumham & Kemlu',
         ];
 
-        $title = fake()->unique()->randomElement($titles);
+        $isCustom = fake()->boolean(40);
+        $title = $isCustom 
+            ? fake()->randomElement($titles) 
+            : (fake()->randomElement(['Panduan ', 'File ', 'Dokumen ']) . fake()->words(3, true));
+
         $extension = fake()->randomElement(['pdf', 'docx', 'zip', 'pptx']);
 
         return [
             'resource_category_id' => ResourceCategory::factory(),
             'scholarship_id' => fake()->boolean(40) ? Scholarship::factory() : null,
             'title' => $title,
-            'slug' => Str::slug($title . '-' . Str::random(4)),
+            'slug' => Str::slug($title . '-' . Str::lower(Str::random(5))),
             'file_path' => 'resources/files/' . Str::random(10) . '.' . $extension,
             'file_size' => fake()->numberBetween(1, 20) . ' MB',
             'file_extension' => $extension,

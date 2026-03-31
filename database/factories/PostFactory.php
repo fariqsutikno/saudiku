@@ -33,13 +33,15 @@ class PostFactory extends Factory
             'Alur Kepulangan Mahasiswa Saat Libur Musim Panas',
         ];
 
-        $title = fake()->unique()->randomElement($titles);
+        $title = fake()->boolean(70)
+                ? fake()->randomElement($titles) 
+                : fake()->sentence(fake()->numberBetween(6, 10));
 
         return [
             'author_id' => User::factory(),
             'post_category_id' => PostCategory::factory(),
             'title' => $title,
-            'slug' => Str::slug($title),
+            'slug' => Str::slug($title) . '-' . uniqid(),
             'thumbnail' => 'posts/thumbnails/post-' . fake()->numberBetween(1, 10) . '.jpg',
             'thumbnail_alt' => 'Gambar ilustrasi untuk ' . $title,
             'excerpt' => fake()->sentence(20),
