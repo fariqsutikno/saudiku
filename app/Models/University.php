@@ -6,12 +6,14 @@ use App\Enums\UniversityCategory;
 use App\Models\Faculty;
 use App\Models\Scholarship;
 use App\Models\UniversityFacility;
+use App\Models\UniversityGallery;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'name', 'slug', 'city', 'link_map', 'logo', 'description', 
@@ -57,6 +59,16 @@ class University extends Model
         return $this->belongsToMany(UniversityFacility::class, 'facility_university')
                     ->withPivot('description')
                     ->withTimestamps();
+    }
+
+    public function galleries(): HasMany
+    {
+        return $this->hasMany(UniversityGallery::class)->orderBy('sort_order');
+    }
+
+    public function mainImage(): HasOne
+    {
+        return $this->hasOne(UniversityGallery::class)->where('is_main', true);
     }
 
     public function getLogoUrlAttribute(): string
