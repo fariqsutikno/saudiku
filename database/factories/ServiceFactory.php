@@ -48,6 +48,22 @@ class ServiceFactory extends Factory
         ];
     }
 
+    public function bundle(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'title' => fake()->randomElement([
+                'Paket Lengkap S1 Universitas Islam Madinah',
+                'Bundling Terjemah + Legalisir Ijazah',
+                'Paket Persiapan Beasiswa King Saud University',
+                'Bundling Visa Mahasiswa + Penjemputan Bandara',
+            ]),
+            'is_starting_price' => true,
+            'price' => fake()->randomElement([3500000, 5000000, 7500000]),
+            'price_note' => 'per paket',
+            'is_featured' => true,
+        ]);
+    }
+
     /**
      * Indicate that the service is featured.
      */
