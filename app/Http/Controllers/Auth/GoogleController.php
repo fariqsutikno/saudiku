@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Exception;
 use Illuminate\Support\Facades\Auth;
-use Laravel\Socialite\Socialite;
+use Laravel\Socialite\Facades\Socialite;
 
 class GoogleController extends Controller
 {
@@ -21,12 +21,12 @@ class GoogleController extends Controller
             $googleUser = Socialite::driver('google')->user();
             
             $user = User::updateOrCreate([
-                'google_id' => $googleUser->id,
-            ], [
-                'name' => $googleUser->name,
                 'email' => $googleUser->email,
-                'avatar' => $googleUser->avatar,
-                'password' => bcrypt(str()->random(16)), 
+            ],
+            [
+                'name'      => $googleUser->name,
+                'google_id' => $googleUser->id,
+                'avatar'    => $googleUser->avatar,
             ]);
 
             Auth::login($user);
