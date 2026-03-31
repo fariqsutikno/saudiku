@@ -47,6 +47,11 @@ class User extends Authenticatable
         return $this->belongsToMany(University::class, 'user_favorites')->withTimestamps();
     }
 
+    public function favoritePosts(): BelongsToMany
+    {
+        return $this->belongsToMany(Post::class, 'post_favorites')->withTimestamps();
+    }
+
     public function getAvatarUrlAttribute(): string
     {
         return $this->avatar 
