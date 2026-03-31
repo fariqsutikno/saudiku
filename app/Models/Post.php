@@ -39,4 +39,19 @@ class Post extends Model
     {
         return $this->belongsTo(PostCategory::class, 'post_category_id');
     }
+
+    public function getStatusLabelAttribute(): string
+    {
+        if ($this->isScheduled()) {
+            return 'Scheduled';
+        }
+
+        return ucfirst($this->status);
+    }
+
+    private function isScheduled(): bool
+    {
+        return $this->status === 'published'
+            && $this->published_at?->isFuture();
+    }
 }

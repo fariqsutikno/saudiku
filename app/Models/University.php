@@ -38,11 +38,6 @@ class University extends Model
         return $this->hasMany(Faculty::class);
     }
 
-    public function faculties(): HasMany
-    {
-        return $this->hasMany(Faculty::class);
-    }
-
     public function getLogoUrlAttribute(): string
     {
         return $this->logo 
