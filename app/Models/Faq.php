@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable('faq_category_id', 'question', 'answer', 'is_active')]
+#[Fillable(['faq_category_id', 'question', 'answer', 'is_active'])]
 
 class Faq extends Model
 {
