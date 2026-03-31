@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
+
 
 #[Fillable(['name', 'slug', 'description', 'opened_at', 'deadline', 'is_archived', 'registration_url'])]
 
@@ -45,5 +47,23 @@ class Scholarship extends Model
             'Arsip' => 'bg-gray-100 text-gray-800',
             default => 'bg-gray-100 text-gray-800',
         };
+    }
+
+    public function getMetaTitleAttribute(): string
+    {
+        return $this->name . ' - Saudiku';
+    }
+
+    public function getMetaDescriptionAttribute(): string
+    {
+        $description = $this->description ??
+            "Dapatkan informasi lengkap mengenai persyaratan, dan prosedur pendaftaran beasiswa Arab Saudi ter-update hanya di portal Saudiku";
+        
+        return Str::limit(strip_tags($description), 160);
+    }
+
+    public function getOgImageAttribute(): string
+    {
+        return asset('images/default-og.jpg');
     }
 }

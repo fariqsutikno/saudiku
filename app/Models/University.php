@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Str;
 
 #[Fillable([
     'name', 'slug', 'city', 'link_map', 'logo', 'description', 
@@ -76,5 +77,28 @@ class University extends Model
         return $this->logo 
             ? asset('storage/' . $this->logo) 
             : 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=random';
+    }
+
+    public function getMetaTitleAttribute(): string
+    {
+        $title = $this->attributes['meta_title'] ?? "Beasiswa {$this->name} " . date('Y');
+        
+        return $title . ' | Saudiku';
+    }
+
+    public function getMetaDescriptionAttribute(): string
+    {
+        $description = $this->attributes['meta_description'] 
+                ?? $this->description 
+                ?? "Temukan informasi lengkap mengenai pendaftaran beasiswa, fakultas, dan fasilitas di {$this->name} melalui portal Saudiku.";
+        
+        return Str::limit(strip_tags($description), 160);
+    }
+
+    public function getOgImageAttribute(): string
+    {
+        return $this->logo 
+            ? asset('storage/' . $this->logo) 
+            : asset('images/default-og.jpg');
     }
 }
