@@ -11,6 +11,8 @@ use App\Models\Program;
 use App\Models\Resource;
 use App\Models\ResourceCategory;
 use App\Models\Scholarship;
+use App\Models\Service;
+use App\Models\ServiceCategory;
 use App\Models\SiteSetting;
 use App\Models\University;
 use App\Models\UniversityFacility;
@@ -33,6 +35,7 @@ class DatabaseSeeder extends Seeder
         $faqCategories = FaqCategory::factory()->count(8)->create();
         $postCategories = PostCategory::factory()->count(8)->create();
         $resourceCategories = ResourceCategory::factory()->count(6)->create();
+        $serviceCategories = ServiceCategory::factory()->count(5)->create();
         $facilitiesMaster = UniversityFacility::factory()->count(12)->create();
 
         // 2. Main Entities
@@ -88,6 +91,17 @@ class DatabaseSeeder extends Seeder
             ->count(20)
             ->recycle($resourceCategories)
             ->recycle($scholarships)
+            ->create();
+
+        Service::factory()
+            ->count(10)
+            ->recycle($serviceCategories)
+            ->create();
+
+        Service::factory()
+            ->count(4)
+            ->bundle()
+            ->recycle($serviceCategories)
             ->create();
 
         // 6. User Interactions (Favorites)
