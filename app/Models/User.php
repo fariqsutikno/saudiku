@@ -44,7 +44,7 @@ class User extends Authenticatable
 
     public function favoriteUniversities(): BelongsToMany
     {
-        return $this->belongsToMany(University::class, 'user_favorites')->withTimestamps();
+        return $this->belongsToMany(University::class, 'university_favorites')->withTimestamps();
     }
 
     public function favoritePosts(): BelongsToMany

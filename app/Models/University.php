@@ -4,9 +4,11 @@ namespace App\Models;
 
 use App\Enums\UniversityCategory;
 use App\Models\Faculty;
+use App\Models\Scholarship;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
@@ -36,6 +38,11 @@ class University extends Model
     public function faculties(): HasMany
     {
         return $this->hasMany(Faculty::class);
+    }
+
+    public function scholarships(): BelongsToMany
+    {
+        return $this->belongsToMany(Scholarship::class)->withTimestamps();
     }
 
     public function getLogoUrlAttribute(): string
