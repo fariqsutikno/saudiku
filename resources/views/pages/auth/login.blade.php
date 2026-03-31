@@ -42,12 +42,21 @@
             <!-- Remember Me -->
             <flux:checkbox name="remember" :label="__('Remember me')" :checked="old('remember')" />
 
-            <div class="flex items-center justify-end">
-                <flux:button variant="primary" type="submit" class="w-full" data-test="login-button">
-                    {{ __('Log in') }}
-                </flux:button>
-            </div>
+            <flux:button variant="primary" type="submit" class="w-full" data-test="login-button">
+                {{ __('Log in') }}
+            </flux:button>
         </form>
+
+        <div class="my-8 flex items-center gap-4">
+            <div class="h-px flex-1 bg-zinc-800"></div>
+            <span class="text-xs uppercase text-white font-medium tracking-tighter">Or continue with</span>
+            <div class="h-px flex-1 bg-zinc-800"></div>
+        </div>
+
+        <flux:button as="a" href="{{ route('google.login') }}" variant="outline" class="w-full">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google Logo" class="size-4 mr-2">
+            {{ __('Login with Google') }}
+        </flux:button>
 
         @if (Route::has('register'))
             <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-zinc-600 dark:text-zinc-400">
