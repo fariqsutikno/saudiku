@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Universities\Schemas;
 
 use App\Enums\UniversityCategory;
+use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
@@ -66,38 +67,49 @@ class UniversityForm
                                         ->placeholder('Tuliskan sejarah singkat, keunggulan, atau fasilitas kampus...')
                                         ->columnSpanFull(),
                                 ])
-                                ->columns(2),
+                                ->columns(2)
+                                ->collapsible(),
                 
-                            Section::make('Link & Media Sosial')
-                                ->description('Tautkan link eksternal untuk memudahkan pendaftar melakukan riset mandiri.')
+                            Grid::make(2)
                                 ->schema([
-                                    TextInput::make('website_url')
-                                        ->label('Situs Resmi')
-                                        ->prefixIcon(Heroicon::GlobeAlt)
-                                        ->url()
-                                        ->placeholder('https://ksu.edu.sa')
-                                        ->columnSpanFull(),
-                                    TextInput::make('link_map')
-                                        ->label('Titik Lokasi (Google Maps)')
-                                        ->prefixIcon(Heroicon::MapPin)
-                                        ->url()
-                                        ->placeholder('https://goo.gl/maps/...')
-                                        ->columnSpanFull(),
-                                    TextInput::make('instagram_url')
-                                        ->label('Instagram Kampus')
-                                        ->prefixIcon(Heroicon::AtSymbol)
-                                        ->placeholder('username_ig'),
-                                    TextInput::make('twitter_url')
-                                        ->label('Twitter/X Kampus')
-                                        ->prefixIcon(Heroicon::AtSymbol)
-                                        ->placeholder('username_x'),
-                                    TextInput::make('ppmi_instagram_url')
-                                        ->label('Instagram PPMI (Persatuan Pelajar)')
-                                        ->prefixIcon(Heroicon::AtSymbol)
-                                        ->placeholder('ppmi_madinah')
-                                        ->columnSpanFull(),
-                                ])
-                                ->columns(2),
+                                    Section::make('Link & Media Sosial')
+                                        ->description('Tautkan link eksternal untuk memudahkan pendaftar melakukan riset mandiri.')
+                                        ->schema([
+                                            TextInput::make('website_url')
+                                                ->label('Situs Resmi')
+                                                ->prefixIcon(Heroicon::GlobeAlt)
+                                                ->url()
+                                                ->placeholder('https://ksu.edu.sa'),
+                                            TextInput::make('link_map')
+                                                ->label('Titik Lokasi (Google Maps)')
+                                                ->prefixIcon(Heroicon::MapPin)
+                                                ->url()
+                                                ->placeholder('https://goo.gl/maps/...'),
+                                            TextInput::make('instagram_url')
+                                                ->label('Instagram Kampus')
+                                                ->prefixIcon(Heroicon::AtSymbol)
+                                                ->placeholder('username_ig'),
+                                            TextInput::make('twitter_url')
+                                                ->label('Twitter/X Kampus')
+                                                ->prefixIcon(Heroicon::AtSymbol)
+                                                ->placeholder('username_x'),
+                                            TextInput::make('ppmi_instagram_url')
+                                                ->label('Instagram PPMI (Persatuan Pelajar)')
+                                                ->prefixIcon(Heroicon::AtSymbol)
+                                                ->placeholder('ppmi_madinah'),
+                                        ])
+                                        ->collapsible(),
+
+                                    Section::make('Fasilitas Kampus')
+                                        ->description('Daftar fasilitas yang tersedia di kampus.')
+                                        ->schema([
+                                            CheckboxList::make('facilities')
+                                            ->relationship('facilities', 'name')    
+                                            ->label('Fasilitas Kampus')
+                                        ])
+                                        ->collapsible(),
+                                ]),
+
 
                             Grid::make(2)
                                 ->schema([
@@ -119,7 +131,8 @@ class UniversityForm
                                                 ->placeholder('Contoh: QS World University Rankings 2025')
                                                 ->columnSpanFull(),
                                         ])
-                                        ->columns(2),
+                                        ->columns(2)
+                                        ->collapsible(),
                         
                                     Section::make('Kriteria & Program')
                                         ->description('Informasi krusial terkait kebijakan pendaftaran.')
@@ -140,7 +153,8 @@ class UniversityForm
                                                 ->boolean()
                                                 ->default(false),
                                         ])
-                                        ->columns(2),
+                                        ->columns(2)
+                                        ->collapsible(),
                                 ]),
                     ]),
         
