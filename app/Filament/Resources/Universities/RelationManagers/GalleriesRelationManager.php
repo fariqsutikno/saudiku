@@ -21,7 +21,10 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class GalleriesRelationManager extends RelationManager
 {
@@ -36,12 +39,34 @@ return $schema
                 ->description('Upload dan atur tampilan gambar di galeri.')
                 ->schema([
                     FileUpload::make('photo_path')
+                        ->required()
                         ->label('Foto Universitas')
                         ->image()
-                        ->directory('galleries')
                         ->imageEditor()
-                        ->required()
-                        ->columnSpanFull(),
+                        ->imagePreviewHeight('250')
+                        ->disk('public')
+                        ->directory('universities/galleries')
+                        ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                        ->maxSize(2048)
+                        ->helperText('Gunakan file PNG, JPG, atau WebP maks. 2MB. Foto kamu akan otomatis dioptimasi ke format WebP supaya loading lebih cepat.')
+                        ->openable()
+                        ->downloadable()
+                        ->previewable(true)
+                        ->columnSpanFull()
+                        ->saveUploadedFileUsing(function ($file, $get) {
+                            $alt_text = $get('alt_text') ?? 'photo-' . Str::random(5);
+                            $newFileName = Str::slug($alt_text) . '-' . time() . '.webp';
+                            $path = "universities/galleries/{$newFileName}";
+
+                            $manager = new ImageManager(new Driver());
+                            
+                            $image = $manager->decode($file->getRealPath());
+                            $encoded = $image->encodeUsingMediaType('image/webp', quality: 80);
+
+                            Storage::disk('public')->put($path, $encoded);
+
+                            return $path;
+                        }),
 
                     TextInput::make('alt_text')
                         ->label('Alt Text')
