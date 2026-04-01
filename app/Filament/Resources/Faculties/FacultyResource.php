@@ -23,6 +23,9 @@ class FacultyResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    protected static ?string $modelLabel = 'Fakultas';
+    protected static ?string $pluralModelLabel = 'Fakultas';
+
     public static function form(Schema $schema): Schema
     {
         return FacultyForm::configure($schema);

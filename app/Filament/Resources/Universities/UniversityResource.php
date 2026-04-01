@@ -21,7 +21,10 @@ class UniversityResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'university';
+    protected static ?string $recordTitleAttribute = 'name';
+
+    protected static ?string $modelLabel = 'Universitas';
+    protected static ?string $pluralModelLabel = 'Universitas';
 
     public static function form(Schema $schema): Schema
     {
