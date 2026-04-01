@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Universities\RelationManagers;
 
+use App\Filament\Resources\Faculties\FacultyResource;
+use App\Models\Faculty;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
@@ -51,7 +53,8 @@ class FacultiesRelationManager extends RelationManager
                 CreateAction::make(),
             ])
             ->recordActions([
-                EditAction::make(),
+                EditAction::make()
+                    ->url(fn (Faculty $record): string => FacultyResource::getUrl('edit', ['record' => $record])),
                 DeleteAction::make(),
             ])
             ->toolbarActions([

@@ -26,6 +26,8 @@ class FacultyResource extends Resource
     protected static ?string $modelLabel = 'Fakultas';
     protected static ?string $pluralModelLabel = 'Fakultas';
 
+    protected static bool $shouldRegisterNavigation = false;
+
     public static function form(Schema $schema): Schema
     {
         return FacultyForm::configure($schema);
