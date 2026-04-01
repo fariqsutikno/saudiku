@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Faculties;
 use App\Filament\Resources\Faculties\Pages\CreateFaculty;
 use App\Filament\Resources\Faculties\Pages\EditFaculty;
 use App\Filament\Resources\Faculties\Pages\ListFaculties;
+use App\Filament\Resources\Faculties\RelationManagers\ProgramsRelationManager;
 use App\Filament\Resources\Faculties\Schemas\FacultyForm;
 use App\Filament\Resources\Faculties\Tables\FacultiesTable;
 use App\Models\Faculty;
@@ -35,7 +36,7 @@ class FacultyResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ProgramsRelationManager::class,
         ];
     }
 
