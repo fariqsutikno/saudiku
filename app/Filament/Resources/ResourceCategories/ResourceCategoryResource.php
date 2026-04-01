@@ -22,6 +22,10 @@ class ResourceCategoryResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    protected static ?string $modelLabel = 'Kategori Unduhan';
+    protected static ?string $pluralModelLabel = 'Kategori Unduhan';
+    protected static ?string $navigationLabel = 'Kategori Unduhan';
+
     public static function form(Schema $schema): Schema
     {
         return ResourceCategoryForm::configure($schema);
