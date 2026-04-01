@@ -5,19 +5,16 @@ namespace App\Filament\Resources\Faculties\RelationManagers;
 use App\Enums\DegreeLevel;
 use App\Enums\Language;
 use App\Enums\TargetGender;
-use Filament\Actions\AssociateAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\DissociateAction;
-use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\Toggle;
 use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -31,24 +28,48 @@ class ProgramsRelationManager extends RelationManager
     {
         return $schema
             ->components([
-                TextInput::make('name')
-                    ->required(),
-                Textarea::make('description')
-                    ->columnSpanFull(),
-                Toggle::make('has_language_prep')
-                    ->required(),
-                Select::make('degree_level')
-                    ->options(DegreeLevel::class)
-                    ->default('S1')
-                    ->required(),
-                Select::make('target_gender')
-                    ->options(TargetGender::class)
-                    ->default('both')
-                    ->required(),
-                Select::make('language')
-                    ->options(Language::class)
-                    ->default('arabic')
-                    ->required(),
+                Grid::make()
+                    ->columnSpanFull()
+                    ->schema([
+                        TextInput::make('name')
+                            ->label('Nama Program')
+                            ->placeholder('Contoh: Teknik Informatika')
+                            ->required()
+                            ->columnSpanFull(),
+
+                        Select::make('degree_level')
+                            ->label('Jenjang')
+                            ->options(DegreeLevel::class)
+                            ->default('S1')
+                            ->required(),
+
+                        Select::make('language')
+                            ->label('Bahasa Pengantar')
+                            ->options(Language::class)
+                            ->default('arabic')
+                            ->required()
+                            ->native(false),
+
+                        Select::make('target_gender')
+                            ->label('Target Gender')
+                            ->options(TargetGender::class)
+                            ->default('both')
+                            ->required()
+                            ->native(false),
+
+                        Select::make('has_language_program')
+                            ->label('Program Persiapan Bahasa (I’dad Lughawi)')
+                            ->helperText('Apakah tersedia kelas persiapan bahasa sebelum masuk kuliah?')
+                            ->boolean()
+                            ->required()
+                            ->native(false)
+                            ->default(false),
+
+                        RichEditor::make('description')
+                            ->label('Deskripsi Program')
+                            ->placeholder('Ceritakan keunggulan prodi, kurikulum singkat, atau prospek karier lulusannya...')
+                            ->columnSpanFull(),
+                    ]),
             ]);
     }
 
@@ -56,44 +77,61 @@ class ProgramsRelationManager extends RelationManager
     {
         return $table
             ->recordTitleAttribute('name')
+            ->heading('Daftar Program Studi')
             ->columns([
                 TextColumn::make('name')
-                    ->searchable(),
-                IconColumn::make('has_language_prep')
-                    ->boolean(),
+                    ->label('Nama Program')
+                    ->description(fn ($record) => str($record->description)->limit(50))
+                    ->searchable()
+                    ->sortable(),
+
                 TextColumn::make('degree_level')
+                    ->label('Jenjang')
                     ->badge()
-                    ->searchable(),
-                TextColumn::make('target_gender')
-                    ->badge()
-                    ->searchable(),
+                    ->color(fn (DegreeLevel $state): string => match ($state->value) {
+                            'S1' => 'info',
+                            'S2' => 'warning',
+                            'S3' => 'success',
+                            default => 'gray',
+                        }),
+
                 TextColumn::make('language')
+                    ->label('Bahasa')
                     ->badge()
-                    ->searchable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->color('gray'),
+
+                IconColumn::make('has_language_prep')
+                    ->label('Prep. Bahasa')
+                    ->boolean()
+                    ->alignCenter(),
+
+                TextColumn::make('target_gender')
+                    ->label('Gender')
+                    ->formatStateUsing(fn (TargetGender $state): string => match ($state->value) {
+                            'male' => 'Ikhwan',
+                            'female' => 'Akhwat',
+                            default => 'Semua',
+                        })
+                    ->badge()
+                    ->icon(fn (TargetGender $state): string => match ($state->value) {
+                            'male' => 'heroicon-m-user',
+                            'female' => 'heroicon-m-user-minus',
+                            default => 'heroicon-m-users',
+                        }),
             ])
             ->filters([
                 //
             ])
             ->headerActions([
-                CreateAction::make(),
-                AssociateAction::make(),
+                CreateAction::make()
+                    ->label('Tambah Program Studi'),
             ])
             ->recordActions([
                 EditAction::make(),
-                DissociateAction::make(),
                 DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DissociateBulkAction::make(),
                     DeleteBulkAction::make(),
                 ]),
             ]);
