@@ -17,7 +17,8 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
-use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
@@ -25,6 +26,7 @@ use Illuminate\Support\Str;
 class GalleriesRelationManager extends RelationManager
 {
     protected static string $relationship = 'galleries';
+    protected static ?string $title = 'Galeri Foto';
 
     public function form(Schema $schema): Schema
     {
@@ -94,34 +96,49 @@ return $schema
     {
         return $table
             ->recordTitleAttribute('alt_text')
-            ->columns([
-                TextColumn::make('photo_path')
-                    ->searchable(),
-                TextColumn::make('alt_text')
-                    ->searchable(),
-                TextColumn::make('slug')
-                    ->searchable(),
-                TextColumn::make('caption')
-                    ->searchable(),
-                IconColumn::make('is_main')
-                    ->boolean(),
-                TextColumn::make('sort_order')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+            ->contentGrid([
+                'md' => 2,
+                'xl' => 3,
             ])
+            ->columns([
+                Stack::make([
+                    ImageColumn::make('photo_path')
+                        ->label('Preview')
+                        ->width('100%')
+                        ->extraImgAttributes([
+                            'class' => 'object-cover w-full rounded-t-xl',
+                        ]),
+                    
+                    Stack::make([
+                        TextColumn::make('is_main')
+                            ->formatStateUsing(fn ($state) => $state ? '⭐ Foto Utama' : '')
+                            ->badge()
+                            ->color('warning')
+                            ->visible(fn ($record) => $record?->is_main ?? false)
+                            ->grow(false),
+
+                        TextColumn::make('alt_text')
+                            ->weight('bold')
+                            ->searchable()
+                            ->limit(30),
+                        
+                        TextColumn::make('caption')
+                            ->size('sm')
+                            ->color('gray')
+                            ->limit(50),
+                    ]),
+                ])->extraAttributes([
+                    'class' => 'bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700',
+                ]),
+            ])
+            ->defaultSort('sort_order', 'asc')
             ->filters([
                 //
             ])
             ->headerActions([
-                CreateAction::make(),
+                CreateAction::make()
+                    ->label('Tambahkan Foto')
+                    ->modalHeading('Tambah Foto Baru'),
             ])
             ->recordActions([
                 EditAction::make(),
