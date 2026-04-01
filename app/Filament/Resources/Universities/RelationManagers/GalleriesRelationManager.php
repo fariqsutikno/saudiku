@@ -129,7 +129,7 @@ return $schema
                 Stack::make([
                     ImageColumn::make('photo_path')
                         ->label('Preview')
-                        ->width('100%')
+                        ->disk('public')
                         ->extraImgAttributes([
                             'class' => 'object-cover w-full rounded-t-xl',
                         ]),
