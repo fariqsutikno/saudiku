@@ -20,7 +20,8 @@ use Illuminate\Support\Str;
     'name', 'slug', 'city', 'link_map', 'logo', 'description', 
     'website_url', 'instagram_url', 'twitter_url', 'ppmi_instagram_url',
     'is_active', 'is_featured', 'global_rank', 'country_rank', 
-    'rank_source', 'category', 'requires_mahram', 'has_language_program'
+    'rank_source', 'category', 'requires_mahram', 'has_language_program',
+    'meta_title', 'meta_description'
 ])]
 
 class University extends Model
