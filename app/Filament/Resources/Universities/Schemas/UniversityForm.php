@@ -64,10 +64,17 @@ class UniversityForm
                                         ->label('Logo Kampus')
                                         ->image()
                                         ->imageEditor()
+                                        ->imageAspectRatio('1:1')
+                                        ->automaticallyCropImagesToAspectRatio()
+                                        ->imagePreviewHeight('250')
                                         ->disk('public')
                                         ->directory('universities/logos')
                                         ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                                         ->maxSize(2048)
+                                        ->helperText('Gunakan file PNG, JPG, atau WebP maks. 2MB. Logo kamu akan otomatis di-crop jadi kotak (1:1) dan dioptimasi ke format WebP supaya loading lebih cepat.')
+                                        ->openable()
+                                        ->downloadable()
+                                        ->previewable(true)
                                         ->saveUploadedFileUsing(function ($file, $get) {
                                             $name = $get('name') ?? 'logo-' . Str::random(5);
                                             $newFileName = Str::slug($name) . '-' . time() . '.webp';
