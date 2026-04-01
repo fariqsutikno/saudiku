@@ -17,7 +17,10 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class UniversityForm
 {
@@ -61,7 +64,24 @@ class UniversityForm
                                         ->label('Logo Kampus')
                                         ->image()
                                         ->imageEditor()
-                                        ->directory('universities-logos'),
+                                        ->disk('public')
+                                        ->directory('universities/logos')
+                                        ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                                        ->maxSize(2048)
+                                        ->saveUploadedFileUsing(function ($file, $get) {
+                                            $name = $get('name') ?? 'logo-' . Str::random(5);
+                                            $newFileName = Str::slug($name) . '-' . time() . '.webp';
+                                            $path = "universities/logos/{$newFileName}";
+
+                                            $manager = new ImageManager(new Driver());
+                                            
+                                            $image = $manager->decode($file->getRealPath());
+                                            $encoded = $image->encodeUsingMediaType('image/webp', quality: 80);
+
+                                            Storage::disk('public')->put($path, $encoded);
+
+                                            return $path;
+                                        }),
                                     RichEditor::make('description')
                                         ->label('Profil Kampus')
                                         ->placeholder('Tuliskan sejarah singkat, keunggulan, atau fasilitas kampus...')
@@ -187,8 +207,7 @@ class UniversityForm
                                         ->label('Judul Meta (SEO)')
                                         ->placeholder('Nama Kampus - Beasiswa Arab Saudi')
                                         ->helperText('Judul yang muncul di hasil pencarian Google.')
-                                        ->live(onBlur: true)
-                                        ->maxLength(60),
+                                        ->live(onBlur: true),
                                     Textarea::make('meta_description')
                                         ->label('Deskripsi Meta (SEO)')
                                         ->placeholder('Ringkasan singkat untuk hasil pencarian Google...')
