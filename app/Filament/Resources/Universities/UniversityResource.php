@@ -6,6 +6,7 @@ use App\Filament\Resources\Universities\Pages\CreateUniversity;
 use App\Filament\Resources\Universities\Pages\EditUniversity;
 use App\Filament\Resources\Universities\Pages\ListUniversities;
 use App\Filament\Resources\Universities\RelationManagers\FacultiesRelationManager;
+use App\Filament\Resources\Universities\RelationManagers\GalleriesRelationManager;
 use App\Filament\Resources\Universities\Schemas\UniversityForm;
 use App\Filament\Resources\Universities\Tables\UniversitiesTable;
 use App\Models\University;
@@ -40,6 +41,7 @@ class UniversityResource extends Resource
     {
         return [
             FacultiesRelationManager::class,
+            GalleriesRelationManager::class,
         ];
     }
 
