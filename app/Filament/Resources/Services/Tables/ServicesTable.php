@@ -22,6 +22,7 @@ class ServicesTable
                     ->label('Kategori Layanan')
                     ->collapsible(),
             ])
+            ->reorderable('sort_order')
             ->columns([
                 TextColumn::make('title')
                     ->label('Nama Layanan')

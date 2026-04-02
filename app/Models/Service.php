@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
+use Spatie\EloquentSortable\Sortable;
+use Spatie\EloquentSortable\SortableTrait;
 
 #[Fillable([
     'service_category_id', 'title', 'slug', 'excerpt', 
@@ -16,9 +18,9 @@ use Illuminate\Support\Str;
     'is_featured', 'sort_order'
 ])]
 
-class Service extends Model
+class Service extends Model implements Sortable
 {
-    use HasFactory;
+    use HasFactory, SortableTrait;
 
     protected function casts(): array
     {
@@ -30,6 +32,11 @@ class Service extends Model
             'sort_order' => 'integer',
         ];
     }
+
+    public $sortable = [
+        'order_column_name' => 'sort_order',
+        'sort_when_creating' => true,
+    ];
 
     public function category(): BelongsTo
     {
