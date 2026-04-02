@@ -29,19 +29,19 @@ enum PostStatus: string implements HasLabel, HasColor, HasIcon
     {
         return match ($this) {
             self::DRAFT => 'gray',
-            self::SCHEDULED => 'amber',
-            self::PUBLISHED => 'emerald',
-            self::ARCHIVED => 'rose',
+            self::SCHEDULED => 'info',
+            self::PUBLISHED => 'success',
+            self::ARCHIVED => 'warning',
         };
     }
 
     public function getIcon(): string | BackedEnum | Htmlable | null
     {
         return match ($this) {
-            self::DRAFT => 'pencil-square',
-            self::SCHEDULED => 'clock',
-            self::PUBLISHED => 'check-circle',
-            self::ARCHIVED => 'archive-box',
+            self::DRAFT => 'heroicon-m-pencil-square',
+            self::SCHEDULED => 'heroicon-o-clock',
+            self::PUBLISHED => 'heroicon-o-check-circle',
+            self::ARCHIVED => 'heroicon-o-archive-box',
         };
     }
 }
