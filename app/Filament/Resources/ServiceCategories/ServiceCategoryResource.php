@@ -17,6 +17,9 @@ use Filament\Tables\Table;
 class ServiceCategoryResource extends Resource
 {
     protected static ?string $model = ServiceCategory::class;
+    protected static ?string $modelLabel = 'Kategori Layanan';
+    protected static ?string $pluralModelLabel = 'Kategori Layanan';
+    protected static ?string $navigationLabel = 'Kategori Layanan';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
