@@ -7,6 +7,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 
 class PostCategoriesTable
@@ -23,6 +24,10 @@ class PostCategoriesTable
                     ->searchable()
                     ->fontFamily('mono')
                     ->color('gray'),
+
+                ToggleColumn::make('is_active')
+                    ->label('Aktif')
+                    ->alignCenter(),
 
                 TextColumn::make('created_at')
                     ->label('Dibuat Pada')

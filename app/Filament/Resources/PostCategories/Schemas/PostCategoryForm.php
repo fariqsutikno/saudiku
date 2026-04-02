@@ -4,6 +4,7 @@ namespace App\Filament\Resources\PostCategories\Schemas;
 
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
@@ -38,6 +39,11 @@ class PostCategoryForm
                     ->label('Deskripsi Kategori')
                     ->placeholder('Tulis detail kategori di sini...')
                     ->columnSpanFull(),
+
+                Toggle::make('is_active')
+                    ->label('Aktifkan')
+                    ->default(true)
+                    ->onColor('success'),
             ]);
     }
 }
