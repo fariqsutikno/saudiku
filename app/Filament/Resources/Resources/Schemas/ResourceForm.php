@@ -4,11 +4,11 @@ namespace App\Filament\Resources\Resources\Schemas;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\RichEditor;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
@@ -60,7 +60,7 @@ class ResourceForm
                                             ->helperText('Opsional, kosongkan jika untuk umum'),
                                     ]),
 
-                                    Textarea::make('description')
+                                    RichEditor::make('description')
                                         ->label('Deskripsi Singkat')
                                         ->placeholder('Jelaskan isi file ini sedikit...')
                                         ->rows(3)
