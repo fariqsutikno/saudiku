@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\FaqCategories\Schemas;
 
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
@@ -17,6 +19,7 @@ class FaqCategoryForm
         return $schema
             ->components([
                 Section::make('Informasi Kategori')
+                    ->columnSpanFull()
                     ->description('Kelola detail kategori FAQ di sini.')
                     ->schema([
                         TextInput::make('name')
@@ -41,6 +44,31 @@ class FaqCategoryForm
                         Toggle::make('is_active')
                             ->label('Aktifkan Kategori')
                             ->default(true),
+                    ]),
+
+                Section::make('FAQ')
+                    ->columnSpanFull()
+                    ->schema([
+                        Repeater::make('faqs')
+                            ->label('List Pertanyaan & Jawaban')
+                            ->relationship('faqs')
+                            ->schema([
+                                TextInput::make('question')
+                                    ->label('Pertanyaan')
+                                    ->required()
+                                    ->maxLength(255),
+        
+                                RichEditor::make('answer')
+                                    ->label('Jawaban')
+                                    ->required(),
+        
+                                Toggle::make('is_active')
+                                    ->label('Aktifkan Pertanyaan')
+                                    ->default(true),
+                            ])
+                            ->collapsible()
+                            ->grid(2)
+                            ->itemLabel(fn (array $state): ?string => $state['question'] ?? null)
                     ]),
             ]);
     }
