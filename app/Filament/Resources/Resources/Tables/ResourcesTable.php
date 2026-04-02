@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Resources\Tables;
 
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -10,6 +11,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Grouping\Group;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Storage;
 
 class ResourcesTable
 {
@@ -28,7 +30,7 @@ class ResourcesTable
                     ->description(function ($record) {
                             return $record->description 
                                 ? str($record->description)->limit(50) 
-                                : 'Tanpa deskripsi tambahan.';
+                                : 'Tanpa deskripsi tambahan';
                         })
                     ->searchable()
                     ->sortable(),
@@ -38,7 +40,6 @@ class ResourcesTable
                     ->formatStateUsing(fn ($record) => strtoupper($record->file_extension) . " (" . $record->file_size . ")")
                     ->icon('heroicon-o-document')
                     ->color('gray')
-                    ->description(fn ($record) => $record->file_path)
                     ->toggleable(isToggledHiddenByDefault: false),
 
                 TextColumn::make('download_count')
@@ -74,6 +75,17 @@ class ResourcesTable
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make(),
+                Action::make('preview')
+                    ->label('Preview')
+                    ->icon('heroicon-o-eye')
+                    ->color('info')
+                    ->url(function ($record) {
+                        $path = $record->file_path;
+                        return filter_var($path, FILTER_VALIDATE_URL) 
+                            ? $path 
+                            : Storage::disk('public')->url($path);
+                    })
+                    ->openUrlInNewTab(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
