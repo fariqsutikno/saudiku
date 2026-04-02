@@ -5,6 +5,7 @@ namespace App\Filament\Resources\ResourceCategories;
 use App\Filament\Resources\ResourceCategories\Pages\CreateResourceCategory;
 use App\Filament\Resources\ResourceCategories\Pages\EditResourceCategory;
 use App\Filament\Resources\ResourceCategories\Pages\ListResourceCategories;
+use App\Filament\Resources\ResourceCategories\RelationManagers\ResourcesRelationManager;
 use App\Filament\Resources\ResourceCategories\Schemas\ResourceCategoryForm;
 use App\Filament\Resources\ResourceCategories\Tables\ResourceCategoriesTable;
 use App\Models\ResourceCategory;
@@ -39,7 +40,7 @@ class ResourceCategoryResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ResourcesRelationManager::make()
         ];
     }
 
