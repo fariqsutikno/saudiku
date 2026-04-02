@@ -3,11 +3,12 @@
 namespace App\Filament\Resources\Posts\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 
 class PostsTable
@@ -16,38 +17,38 @@ class PostsTable
     {
         return $table
             ->columns([
-                TextColumn::make('author.name')
-                    ->searchable(),
-                TextColumn::make('post_category_id')
-                    ->numeric()
-                    ->sortable(),
                 TextColumn::make('title')
-                    ->searchable(),
-                TextColumn::make('slug')
-                    ->searchable(),
-                TextColumn::make('thumbnail')
-                    ->searchable(),
-                TextColumn::make('thumbnail_alt')
-                    ->searchable(),
-                TextColumn::make('status')
-                    ->badge()
-                    ->searchable(),
-                IconColumn::make('is_featured')
-                    ->boolean(),
-                TextColumn::make('view_count')
-                    ->numeric()
+                    ->label('Nama Artikel')
+                    ->searchable()
                     ->sortable(),
-                TextColumn::make('meta_title')
-                    ->searchable(),
-                TextColumn::make('meta_description')
-                    ->searchable(),
+
+                TextColumn::make('status')
+                    ->label('Status')
+                    ->badge()
+                    ->alignCenter(),
+
+                ToggleColumn::make('is_featured')
+                    ->label('Unggulan')
+                    ->alignCenter(),
+
+                TextColumn::make('view_count')
+                    ->label('Viewers')
+                    ->numeric()
+                    ->alignCenter()
+                    ->sortable()
+                    ->badge()
+                    ->color('info'),
+
                 TextColumn::make('published_at')
                     ->dateTime()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
@@ -59,6 +60,7 @@ class PostsTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
+                DeleteAction::make()
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
