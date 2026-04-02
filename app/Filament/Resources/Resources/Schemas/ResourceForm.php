@@ -135,13 +135,23 @@ class ResourceForm
                                             ->label('Ukuran')
                                             ->placeholder('2 MB')
                                             ->disabled(fn (get $get): bool => $get('upload_method') === 'upload')
-                                            ->dehydrated(true),
+                                            ->dehydrated(true)
+                                            ->helperText(function (Get $get) {
+                                                return $get('upload_method') === 'upload' 
+                                                    ? 'Akan terisi otomatis' 
+                                                    : 'Isi manual (Contoh: 2.5 MB).';
+                                            }),
 
                                         TextInput::make('file_extension')
                                             ->label('Ekstensi')
                                             ->placeholder('PDF')
                                             ->disabled(fn (get $get): bool => $get('upload_method') === 'upload')
-                                            ->dehydrated(true),
+                                            ->dehydrated(true)
+                                            ->helperText(function (Get $get) {
+                                                return $get('upload_method') === 'upload' 
+                                                    ? 'Akan terisi otomatis' 
+                                                    : 'Isi manual (Contoh: PDF, ZIP).';
+                                            }),
                                     ]),
 
                                     TextInput::make('download_count')
