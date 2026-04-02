@@ -17,6 +17,7 @@ class ServicesTable
     {
         return $table
             ->defaultGroup('category.name')
+            ->defaultSort('sort_order', 'asc')
             ->groups([
                 Group::make('category.name')
                     ->label('Kategori Layanan')
@@ -45,6 +46,11 @@ class ServicesTable
 
                         return $prefix . 'Rp' . $formattedPrice;
                     }),
+
+                TextColumn::make('sort_order')
+                    ->label('Urutan')
+                    ->alignCenter()
+                    ->sortable(),
 
                 ToggleColumn::make('is_active')
                     ->label('Aktif')
