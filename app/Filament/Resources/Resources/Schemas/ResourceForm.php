@@ -32,10 +32,15 @@ class ResourceForm
                                     Grid::make(2)->schema([
                                         TextInput::make('title')
                                             ->label('Judul Unduhan')
-                                            ->placeholder('Contoh: Panduan Lolos Beasiswa LPDP')
+                                            ->placeholder('Contoh: Panduan Lolos Beasiswa')
                                             ->required()
                                             ->live(onBlur: true)
-                                            ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                                            ->afterStateUpdated(function (Get $get, Set $set, ?string $old, ?string $state) {
+                                                $currentSlug = $get('slug');
+                                                if (blank($currentSlug) || $currentSlug === Str::slug($old)) {
+                                                    $set('slug', Str::slug($state));
+                                                }
+                                            }),
 
                                         TextInput::make('slug')
                                             ->label('Slug')
@@ -63,7 +68,6 @@ class ResourceForm
                                     RichEditor::make('description')
                                         ->label('Deskripsi Singkat')
                                         ->placeholder('Jelaskan isi file ini sedikit...')
-                                        ->rows(3)
                                         ->columnSpanFull(),
                                 ]),
 
