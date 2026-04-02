@@ -14,6 +14,8 @@ class FaqCategoriesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->reorderable('sort_order')
+            ->defaultSort('sort_order', 'asc')
             ->columns([
                 TextColumn::make('name')
                     ->searchable(),
