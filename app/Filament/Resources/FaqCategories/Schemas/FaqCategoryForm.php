@@ -66,8 +66,8 @@ class FaqCategoryForm
                                     ->label('Aktifkan Pertanyaan')
                                     ->default(true),
                             ])
-                            ->collapsible()
-                            ->grid(2)
+                            ->orderColumn('sort_order')
+                            ->collapsed()
                             ->itemLabel(fn (array $state): ?string => $state['question'] ?? null)
                     ]),
             ]);
