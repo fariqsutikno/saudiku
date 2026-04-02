@@ -2,10 +2,19 @@
 
 namespace App\Filament\Resources\Services\Schemas;
 
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Group;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Str;
 
 class ServiceForm
 {
@@ -13,35 +22,94 @@ class ServiceForm
     {
         return $schema
             ->components([
-                TextInput::make('service_category_id')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('title')
-                    ->required(),
-                TextInput::make('slug')
-                    ->required(),
-                Textarea::make('excerpt')
-                    ->columnSpanFull(),
-                Textarea::make('description')
-                    ->required()
-                    ->columnSpanFull(),
-                TextInput::make('price')
-                    ->required()
-                    ->numeric()
-                    ->default(0)
-                    ->prefix('$'),
-                Toggle::make('is_starting_price')
-                    ->required(),
-                TextInput::make('price_note'),
-                TextInput::make('thumbnail'),
-                Toggle::make('is_active')
-                    ->required(),
-                Toggle::make('is_featured')
-                    ->required(),
-                TextInput::make('sort_order')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
+                Grid::make(3)
+                    ->columnSpanFull()
+                    ->schema([
+                        Section::make('Informasi Utama')
+                            ->columnSpan(2)
+                            ->schema([
+                                Select::make('service_category_id')
+                                    ->label('Kategori Layanan')
+                                    ->relationship('category', 'name')
+                                    ->searchable()
+                                    ->preload()
+                                    ->required(),
+
+                                TextInput::make('title')
+                                    ->label('Nama Layanan')
+                                    ->placeholder('Contoh: Terjemah Ijazah Paket Super')
+                                    ->required()
+                                    ->live(onBlur: true)
+                                    ->afterStateUpdated(function (Get $get, Set $set, ?string $old, ?string $state) {
+                                        $currentSlug = $get('slug');
+                                        if (blank($currentSlug) || $currentSlug === Str::slug($old)) {
+                                            $set('slug', Str::slug($state));
+                                        }
+                                    }),
+
+                                TextInput::make('slug')
+                                    ->placeholder('terjemah-ijazah-paket-super')
+                                    ->required()
+                                    ->unique(ignoreRecord: true)
+                                    ->helperText('Otomatis terisi dari judul, tapi kamu dapat mengubahnya manual'),
+
+                                Textarea::make('excerpt')
+                                    ->label('Ringkasan Singkat')
+                                    ->placeholder('Tampilkan 1-2 kalimat pemikat yang muncul di kartu layanan atau hasil pencarian Google.')
+                                    ->rows(2)
+                                    ->columnSpanFull(),
+
+                                RichEditor::make('description')
+                                    ->label('Deskripsi Lengkap')
+                                    ->placeholder('Jelaskan detail prosedur, apa saja yang didapat, hingga estimasi waktu pengerjaan di sini...')
+                                    ->required()
+                                    ->columnSpanFull(),
+                            ]),
+
+                        Group::make()
+                            ->schema([
+                                Section::make('Thumbnail')
+                                    ->columnSpan(1)
+                                    ->schema([
+                                        FileUpload::make('thumbnail')
+                                            ->image()
+                                            ->directory('services')
+                                            ->imageEditor(),
+                                    ]),
+
+                                Section::make('Detail Harga')
+                                    ->columnSpan(1)
+                                    ->schema([
+                                        Select::make('is_starting_price')
+                                            ->label('Jenis Harga')
+                                            ->options([
+                                                true => 'Mulai Dari',
+                                                false => 'Harga Tetap',
+                                            ])
+                                            ->default(false)
+                                            ->required()
+                                            ->native(false),
+
+                                        TextInput::make('price')
+                                            ->label('Harga')
+                                            ->placeholder('Misal: 150000 (tulis angka saja)')
+                                            ->numeric()
+                                            ->prefix('Rp')
+                                            ->required(),
+
+                                        TextInput::make('price_note')
+                                            ->label('Catatan Harga')
+                                            ->placeholder('Misal: Per berkas'),
+
+                                        Toggle::make('is_active')
+                                            ->label('Aktifkan Layanan')
+                                            ->default(true),
+
+                                        Toggle::make('is_featured')
+                                            ->label('Layanan Unggulan'),
+                                    ]),
+                            ]),
+                    ]),
             ]);
     }
 }
