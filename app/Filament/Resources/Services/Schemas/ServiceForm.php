@@ -14,7 +14,10 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class ServiceForm
 {
@@ -72,9 +75,34 @@ class ServiceForm
                                     ->columnSpan(1)
                                     ->schema([
                                         FileUpload::make('thumbnail')
+                                            ->required()
+                                            ->label('Thumbnail')
                                             ->image()
+                                            ->imageEditor()
+                                            ->imagePreviewHeight('250')
+                                            ->disk('public')
                                             ->directory('services')
-                                            ->imageEditor(),
+                                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                                            ->maxSize(2048)
+                                            ->helperText('Gunakan file PNG, JPG, atau WebP maks. 2MB. Foto kamu akan otomatis dioptimasi ke format WebP supaya loading lebih cepat.')
+                                            ->openable()
+                                            ->downloadable()
+                                            ->previewable(true)
+                                            ->columnSpanFull()
+                                            ->saveUploadedFileUsing(function ($file, $get) {
+                                                $title = $get('title') ?? 'service-' . Str::random(5);
+                                                $newFileName = Str::slug($title) . '-' . time() . '.webp';
+                                                $path = "services/{$newFileName}";
+
+                                                $manager = new ImageManager(new Driver());
+                                                
+                                                $image = $manager->decode($file->getRealPath());
+                                                $encoded = $image->encodeUsingMediaType('image/webp', quality: 80);
+
+                                                Storage::disk('public')->put($path, $encoded);
+
+                                                return $path;
+                                            }),
                                     ]),
 
                                 Section::make('Detail Harga')
