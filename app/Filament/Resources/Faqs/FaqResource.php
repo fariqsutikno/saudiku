@@ -21,6 +21,9 @@ class FaqResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'question';
+    protected static ?string $modelLabel = 'FAQ';
+    protected static ?string $pluralModelLabel = 'FAQ';
+    protected static ?string $navigationLabel = 'FAQ';
 
     public static function form(Schema $schema): Schema
     {
