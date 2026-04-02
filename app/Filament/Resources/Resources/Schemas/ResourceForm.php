@@ -14,7 +14,6 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ResourceForm
@@ -101,27 +100,6 @@ class ResourceForm
                                             if ($record && !filter_var($record->file_path, FILTER_VALIDATE_URL)) {
                                                 $set('temp_upload', $record->file_path);
                                             }
-                                        })
-                                        ->saveUploadedFileUsing(function ($file, $get, $set) {
-                                            // Ambil nama dari Judul Unduhan
-                                            $title = $get('title') ?? 'resource-' . Str::random(5);
-                                            $extension = $file->getClientOriginalExtension();
-                                            
-                                            // Buat nama file: judul-pake-strip-timestamp.ekstensi
-                                            $newFileName = Str::slug($title) . '-' . time() . '.' . $extension;
-                                            $path = "resource-files/{$newFileName}";
-
-                                            // Simpan file asli (PNG tetep PNG, PDF tetep PDF)
-                                            Storage::disk('public')->putFileAs('resource-files', $file, $newFileName);
-
-                                            // Automagic: Update metadata buat database
-                                            $fileSize = Storage::disk('public')->size($path);
-                                            
-                                            // Isi field file extension dan size secara otomatis
-                                            $set('file_extension', strtoupper($extension));
-                                            $set('file_size', number_format($fileSize / 1024 / 1024, 2) . ' MB');
-
-                                            return $path;
                                         }),
 
                                     TextInput::make('temp_link')
@@ -157,13 +135,13 @@ class ResourceForm
                                             ->label('Ukuran')
                                             ->placeholder('2 MB')
                                             ->disabled(fn (get $get): bool => $get('upload_method') === 'upload')
-                                            ->dehydrated(),
+                                            ->dehydrated(true),
 
                                         TextInput::make('file_extension')
                                             ->label('Ekstensi')
                                             ->placeholder('PDF')
                                             ->disabled(fn (get $get): bool => $get('upload_method') === 'upload')
-                                            ->dehydrated(),
+                                            ->dehydrated(true),
                                     ]),
 
                                     TextInput::make('download_count')
