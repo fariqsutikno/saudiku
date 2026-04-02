@@ -3,10 +3,12 @@
 namespace App\Filament\Resources\Services\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Grouping\Group;
 use Filament\Tables\Table;
 
 class ServicesTable
@@ -14,36 +16,46 @@ class ServicesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultGroup('category.name')
+            ->groups([
+                Group::make('category.name')
+                    ->label('Kategori Layanan')
+                    ->collapsible(),
+            ])
             ->columns([
-                TextColumn::make('service_category_id')
-                    ->numeric()
-                    ->sortable(),
                 TextColumn::make('title')
-                    ->searchable(),
-                TextColumn::make('slug')
-                    ->searchable(),
+                    ->label('Nama Layanan')
+                    ->description(fn ($record) => $record->slug)
+                    ->searchable()
+                    ->limit(50)
+                    ->tooltip(fn ($record): string => $record->title),
+
                 TextColumn::make('price')
-                    ->money()
-                    ->sortable(),
-                IconColumn::make('is_starting_price')
-                    ->boolean(),
-                TextColumn::make('price_note')
-                    ->searchable(),
-                TextColumn::make('thumbnail')
-                    ->searchable(),
-                IconColumn::make('is_active')
-                    ->boolean(),
-                IconColumn::make('is_featured')
-                    ->boolean(),
-                TextColumn::make('sort_order')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Harga')
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->formatStateUsing(function ($record, $state) {
+                        // Logika konversi ke format 'K'
+                        $formattedPrice = $state >= 1000 
+                            ? number_format($state / 1000, 0, ',', '.') . 'K' 
+                            : number_format($state, 0, ',', '.');
+
+                        // Cek status is_starting_price
+                        $prefix = $record->is_starting_price ? 'Mulai ' : '';
+
+                        return $prefix . 'Rp' . $formattedPrice;
+                    }),
+
+                ToggleColumn::make('is_active')
+                    ->label('Aktif')
+                    ->alignCenter(),
+
+                ToggleColumn::make('is_featured')
+                    ->label('Unggulan')
+                    ->alignCenter(),
+
+                TextColumn::make('created_at')
+                    ->label('Dibuat')
+                    ->dateTime('d M Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
@@ -52,6 +64,7 @@ class ServicesTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

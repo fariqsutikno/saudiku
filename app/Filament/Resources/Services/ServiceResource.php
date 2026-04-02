@@ -22,6 +22,10 @@ class ServiceResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'title';
 
+    protected static ?string $modelLabel = 'Layanan';
+    protected static ?string $pluralModelLabel = 'Layanan';
+    protected static ?string $navigationLabel = 'Layanan';
+
     public static function form(Schema $schema): Schema
     {
         return ServiceForm::configure($schema);
