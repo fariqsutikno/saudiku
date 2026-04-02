@@ -16,4 +16,15 @@ class EditResource extends EditRecord
             DeleteAction::make(),
         ];
     }
+
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        if ($data['upload_method'] === 'upload') {
+            $data['file_path'] = $data['temp_upload'];
+        } else {
+            $data['file_path'] = $data['temp_link'];
+        }
+
+        return $data;
+    }
 }
