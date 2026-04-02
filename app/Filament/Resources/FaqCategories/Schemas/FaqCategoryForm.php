@@ -4,7 +4,11 @@ namespace App\Filament\Resources\FaqCategories\Schemas;
 
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Str;
 
 class FaqCategoryForm
 {
@@ -12,16 +16,32 @@ class FaqCategoryForm
     {
         return $schema
             ->components([
-                TextInput::make('name')
-                    ->required(),
-                TextInput::make('slug')
-                    ->required(),
-                TextInput::make('sort_order')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
-                Toggle::make('is_active')
-                    ->required(),
+                Section::make('Informasi Kategori')
+                    ->description('Kelola detail kategori FAQ di sini.')
+                    ->schema([
+                        TextInput::make('name')
+                            ->label('Nama Kategori')
+                            ->required()
+                            ->maxLength(255)
+                            ->placeholder('Contoh: Pemberkasan')
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(function (Get $get, Set $set, ?string $old, ?string $state) {
+                                $currentSlug = $get('slug');
+                                if (blank($currentSlug) || $currentSlug === Str::slug($old)) {
+                                    $set('slug', Str::slug($state));
+                                }
+                            }),
+        
+                        TextInput::make('slug')
+                            ->label('Slug')
+                            ->required()
+                            ->unique(ignoreRecord: true)
+                            ->maxLength(255),
+        
+                        Toggle::make('is_active')
+                            ->label('Aktifkan Kategori')
+                            ->default(true),
+                    ]),
             ]);
     }
 }
