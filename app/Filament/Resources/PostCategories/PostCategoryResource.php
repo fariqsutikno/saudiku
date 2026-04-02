@@ -22,6 +22,10 @@ class PostCategoryResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    protected static ?string $modelLabel = 'Kategori Artikel';
+    protected static ?string $pluralModelLabel = 'Kategori Artikel';
+    protected static ?string $navigationLabel = 'Kategori Artikel';
+
     public static function form(Schema $schema): Schema
     {
         return PostCategoryForm::configure($schema);
