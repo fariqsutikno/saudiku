@@ -17,12 +17,15 @@ class UniversitiesTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label('Nama Universitas')
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('slug')
                     ->searchable(),
-                ToggleColumn::make('is_active'),
-                ToggleColumn::make('is_featured'),
+                ToggleColumn::make('is_active')
+                    ->label('Aktif'),
+                ToggleColumn::make('is_featured')
+                    ->label('Difiturkan'),
                 TextColumn::make('favorite_count_formatted')
                     ->label('Bookmark')
                     ->numeric()
