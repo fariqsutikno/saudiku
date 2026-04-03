@@ -13,14 +13,20 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class ScholarshipResource extends Resource
 {
     protected static ?string $model = Scholarship::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?int $navigationSort = 12;
+    protected static string | UnitEnum | null $navigationGroup = 'Info Kampus';
+    protected static string | BackedEnum | null $navigationIcon = Heroicon::AcademicCap;
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    protected static ?string $modelLabel = 'Beasiswa';
+    protected static ?string $pluralModelLabel = 'Beasiswa';
 
     public static function form(Schema $schema): Schema
     {
