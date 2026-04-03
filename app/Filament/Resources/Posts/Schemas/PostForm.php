@@ -117,6 +117,7 @@ class PostForm
                             ->columnSpan(1)
                             ->schema([
                                 Section::make('Informasi Post')
+                                    ->visible(fn ($record) => $record !== null)
                                     ->schema([
                                         Grid::make(2)
                                         ->schema([
@@ -158,10 +159,6 @@ class PostForm
                                             ->formatStateUsing(fn ($state) => $state ?
                                                 $state->format('d M Y, H:i') . " ({$state->diffForHumans()})" :
                                                 '-'),
-
-                                        Toggle::make('is_featured')
-                                            ->label('Artikel Pilihan (Featured)')
-                                            ->default(false),
                                     ]),
 
                                 Section::make('Klasifikasi')
@@ -176,6 +173,10 @@ class PostForm
 
                                 Section::make('SEO & Konfigurasi')
                                     ->schema([
+                                        Toggle::make('is_featured')
+                                            ->label('Artikel Pilihan (Featured)')
+                                            ->default(false),
+
                                         TextInput::make('slug')
                                             ->label('Slug URL')
                                             ->required()
