@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Scholarships\Schemas;
 
+use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
@@ -82,6 +83,20 @@ return $schema
                             ])->columns(2)
                             ->columnSpan(1),
                     ]),
+
+                    Section::make('Cakupan Universitas')
+                    ->columnSpanFull()
+                    ->description('Pilih universitas yang termasuk dalam program beasiswa ini.')
+                    ->schema([
+                        CheckboxList::make('universities')
+                            ->label('Daftar Universitas')
+                            ->relationship('universities', 'name')
+                            ->searchable()
+                            ->bulkToggleable()
+                            ->gridDirection('vertical') 
+                            ->columns(3),
+                    ])
+                    ->collapsible(),
             ]);
     }
 }
