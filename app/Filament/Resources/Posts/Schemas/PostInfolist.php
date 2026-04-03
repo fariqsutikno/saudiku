@@ -57,6 +57,9 @@ class PostInfolist
                                         ->icon('heroicon-o-calendar-days')
                                         ->iconColor('primary')
                                         ->date('d M Y')
+                                        ->formatStateUsing(fn ($state) => $state ?
+                                            $state->format('d M Y, H:i') . " ({$state->diffForHumans()})" :
+                                            '-')
                                         ->placeholder('Postingan Belum Dipost'),
 
                                     TextEntry::make('view_count')
@@ -150,11 +153,17 @@ class PostInfolist
                             TextEntry::make('created_at')
                                 ->label('Dibuat pada')
                                 ->dateTime('d M Y, H:i')
+                                ->formatStateUsing(fn ($state) => $state ?
+                                    $state->format('d M Y, H:i') . " ({$state->diffForHumans()})" :
+                                    '-')
                                 ->icon('heroicon-o-plus-circle'),
 
                             TextEntry::make('updated_at')
                                 ->label('Diupdate pada')
                                 ->dateTime('d M Y, H:i')
+                                ->formatStateUsing(fn ($state) => $state ?
+                                    $state->format('d M Y, H:i') . " ({$state->diffForHumans()})" :
+                                    '-')
                                 ->icon('heroicon-o-pencil-square'),
                         ]),
 
