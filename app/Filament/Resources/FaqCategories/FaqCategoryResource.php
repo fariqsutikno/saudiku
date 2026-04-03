@@ -13,12 +13,15 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class FaqCategoryResource extends Resource
 {
     protected static ?string $model = FaqCategory::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?int $navigationSort = 52;
+    protected static string | UnitEnum | null $navigationGroup = 'FAQ';
+    protected static string | BackedEnum | null $navigationIcon = Heroicon::ChatBubbleLeftRight;
 
     protected static ?string $recordTitleAttribute = 'name';
     protected static ?string $modelLabel = 'Kategori FAQ';

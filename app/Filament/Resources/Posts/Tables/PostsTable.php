@@ -39,19 +39,36 @@ class PostsTable
                     ->badge()
                     ->color('info'),
 
-                TextColumn::make('published_at')
-                    ->dateTime()
+                TextColumn::make('favorite_count_formatted')
+                    ->label('Bookmark')
+                    ->numeric()
+                    ->alignCenter()
                     ->sortable()
+                    ->badge()
+                    ->color('info'),
+
+                TextColumn::make('published_at')
+                    ->label('Terbit Pada')
+                    ->dateTime('d M Y H:i')
+                    ->description(fn ($state) => $state?->diffForHumans())
+                    ->sortable()
+                    ->wrap()
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Dibuat Pada')
+                    ->dateTime('d M Y H:i')
+                    ->description(fn ($state) => $state?->diffForHumans())
                     ->sortable()
+                    ->wrap()
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Diubah Pada')
+                    ->dateTime('d M Y H:i')
+                    ->description(fn ($state) => $state?->diffForHumans())
                     ->sortable()
+                    ->wrap()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([

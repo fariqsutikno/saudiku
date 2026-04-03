@@ -13,12 +13,15 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class ServiceResource extends Resource
 {
     protected static ?string $model = Service::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?int $navigationSort = 41;
+    protected static string | UnitEnum | null $navigationGroup = 'Layanan';
+    protected static string | BackedEnum | null $navigationIcon = Heroicon::Briefcase;
 
     protected static ?string $recordTitleAttribute = 'title';
 

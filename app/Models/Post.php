@@ -71,6 +71,17 @@ class Post extends Model
         return $this->status;
     }
 
+    public function getFavoriteCountFormattedAttribute(): string
+    {
+        $count = $this->favoritedBy()->count();
+        
+        if ($count >= 1000) {
+            return round($count / 1000, 1) . 'k';
+        }
+        
+        return (string) $count;
+    }
+
     public function getMetaTitleAttribute(): string
     {
         return $this->attributes['meta_title'] ?? $this->title;

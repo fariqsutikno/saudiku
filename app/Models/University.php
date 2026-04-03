@@ -73,6 +73,17 @@ class University extends Model
         return $this->hasOne(UniversityGallery::class)->where('is_main', true);
     }
 
+    public function getFavoriteCountFormattedAttribute(): string
+    {
+        $count = $this->favoritedBy()->count();
+        
+        if ($count >= 1000) {
+            return round($count / 1000, 1) . 'k';
+        }
+        
+        return (string) $count;
+    }
+
     public function getLogoUrlAttribute(): string
     {
         return $this->logo 

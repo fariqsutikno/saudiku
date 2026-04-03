@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Universities\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ToggleColumn;
@@ -16,18 +17,30 @@ class UniversitiesTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label('Nama Universitas')
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('slug')
                     ->searchable(),
-                ToggleColumn::make('is_active'),
-                ToggleColumn::make('is_featured'),
+                ToggleColumn::make('is_active')
+                    ->label('Aktif'),
+                ToggleColumn::make('is_featured')
+                    ->label('Difiturkan'),
+                TextColumn::make('favorite_count_formatted')
+                    ->label('Bookmark')
+                    ->numeric()
+                    ->alignCenter()
+                    ->sortable()
+                    ->badge()
+                ->color('info'),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Dibuat Pada')
+                    ->dateTime('d M Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Diubah Pada')
+                    ->dateTime('d M Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
@@ -36,6 +49,7 @@ class UniversitiesTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

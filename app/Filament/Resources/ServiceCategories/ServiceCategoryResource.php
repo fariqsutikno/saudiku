@@ -14,6 +14,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class ServiceCategoryResource extends Resource
 {
@@ -22,7 +23,9 @@ class ServiceCategoryResource extends Resource
     protected static ?string $pluralModelLabel = 'Kategori Layanan';
     protected static ?string $navigationLabel = 'Kategori Layanan';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?int $navigationSort = 42;
+    protected static string | UnitEnum | null $navigationGroup = 'Layanan';
+    protected static string | BackedEnum | null $navigationIcon = Heroicon::ListBullet;
 
     protected static ?string $recordTitleAttribute = 'name';
 

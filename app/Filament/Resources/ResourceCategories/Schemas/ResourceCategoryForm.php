@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources\ResourceCategories\Schemas;
 
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
@@ -42,11 +42,10 @@ class ResourceCategoryForm
                         ->dehydrated()
                         ->helperText('Digunakan untuk tautan permanen (misal: /resource/nama-kategori/nama-resource).'),
 
-                    Textarea::make('description')
+                    RichEditor::make('description')
                         ->label('Deskripsi')
                         ->placeholder('Jelaskan singkat tentang kategori ini...')
-                        ->columnSpanFull()
-                        ->rows(3),
+                        ->columnSpanFull(),
                 ])->columns(2),
             ]);
     }
