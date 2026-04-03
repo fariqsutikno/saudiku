@@ -23,6 +23,13 @@ class UniversitiesTable
                     ->searchable(),
                 ToggleColumn::make('is_active'),
                 ToggleColumn::make('is_featured'),
+                TextColumn::make('favorite_count_formatted')
+                    ->label('Bookmark')
+                    ->numeric()
+                    ->alignCenter()
+                    ->sortable()
+                    ->badge()
+                ->color('info'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
