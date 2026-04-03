@@ -44,7 +44,7 @@ class PostInfolist
                                 ->weight(FontWeight::Bold)
                                 ->columnSpanFull(),
 
-                            Grid::make(3)
+                            Grid::make(4)
                                 ->schema([
                                     TextEntry::make('author.name')
                                         ->label('')
@@ -65,6 +65,13 @@ class PostInfolist
                                         ->iconColor('primary')
                                         ->numeric()
                                         ->suffix(' views'),
+
+                                    TextEntry::make('favorite_count_formatted')
+                                        ->label('Bookmark')
+                                        ->icon('heroicon-o-bookmark')
+                                        ->iconColor('primary')
+                                        ->numeric()
+                                        ->suffix(' kali'),
                                 ]),
 
                             TextEntry::make('excerpt')

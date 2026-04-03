@@ -39,6 +39,14 @@ class PostsTable
                     ->badge()
                     ->color('info'),
 
+                TextColumn::make('favorite_count_formatted')
+                    ->label('Bookmark')
+                    ->numeric()
+                    ->alignCenter()
+                    ->sortable()
+                    ->badge()
+                    ->color('info'),
+
                 TextColumn::make('published_at')
                     ->dateTime()
                     ->sortable()
