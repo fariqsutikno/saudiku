@@ -49,19 +49,26 @@ class PostsTable
 
                 TextColumn::make('published_at')
                     ->label('Terbit Pada')
-                    ->dateTime()
+                    ->dateTime('d M Y H:i')
+                    ->description(fn ($state) => $state?->diffForHumans())
                     ->sortable()
+                    ->wrap()
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('created_at')
                     ->label('Dibuat Pada')
                     ->dateTime('d M Y H:i')
+                    ->description(fn ($state) => $state?->diffForHumans())
                     ->sortable()
+                    ->wrap()
                     ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('updated_at')
                     ->label('Diubah Pada')
                     ->dateTime('d M Y H:i')
+                    ->description(fn ($state) => $state?->diffForHumans())
                     ->sortable()
+                    ->wrap()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
