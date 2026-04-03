@@ -118,12 +118,16 @@ class PostForm
                             ->schema([
                                 Section::make('Informasi Post')
                                     ->schema([
-                                        TextEntry::make('author.name')
-                                            ->label('Penulis')
-                                            ->icon('heroicon-o-user-circle'),
-
                                         Grid::make(2)
-                                            ->schema([
+                                        ->schema([
+                                                TextEntry::make('author.name')
+                                                    ->label('Penulis')
+                                                    ->icon('heroicon-o-user-circle'),
+
+                                                TextEntry::make('display_status')
+                                                    ->label('Status')
+                                                    ->badge(),
+
                                                 TextEntry::make('view_count')
                                                     ->label('Dilihat')
                                                     ->suffix(' kali'),
@@ -131,24 +135,29 @@ class PostForm
                                                 TextEntry::make('favorite_count_formatted')
                                                     ->label('Disimpan')
                                                     ->suffix(' kali'),
+                                        ]),
 
-                                                TextEntry::make('display_status')
-                                                    ->label('Status')
-                                                    ->badge(),
-        
-                                                TextEntry::make('published_at')
-                                                    ->label('Jadwal Tayang')
-                                                    ->dateTime('d M Y, H:i')
-                                                    ->placeholder('Belum dijadwalkan'),
+                                        TextEntry::make('published_at')
+                                            ->label('Jadwal Tayang')
+                                            ->dateTime('d M Y, H:i')
+                                            ->formatStateUsing(fn ($state) => $state ?
+                                                $state->format('d M Y, H:i') . " ({$state->diffForHumans()})" :
+                                                '-')
+                                            ->placeholder('Belum dijadwalkan'),
 
-                                                TextEntry::make('created_at')
-                                                    ->label('Dibuat')
-                                                    ->dateTime('d M Y, H:i'),
+                                        TextEntry::make('created_at')
+                                            ->label('Dibuat')
+                                            ->dateTime('d M Y, H:i')
+                                            ->formatStateUsing(fn ($state) => $state ?
+                                                $state->format('d M Y, H:i') . " ({$state->diffForHumans()})" :
+                                                '-'),
 
-                                                TextEntry::make('updated_at')
-                                                    ->label('Update Terakhir')
-                                                    ->dateTime('d M Y, H:i'),
-                                            ]),
+                                        TextEntry::make('updated_at')
+                                            ->label('Update Terakhir')
+                                            ->dateTime('d M Y, H:i')
+                                            ->formatStateUsing(fn ($state) => $state ?
+                                                $state->format('d M Y, H:i') . " ({$state->diffForHumans()})" :
+                                                '-'),
 
                                         Toggle::make('is_featured')
                                             ->label('Artikel Pilihan (Featured)')
