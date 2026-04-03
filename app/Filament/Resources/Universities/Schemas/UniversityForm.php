@@ -3,6 +3,8 @@
 namespace App\Filament\Resources\Universities\Schemas;
 
 use App\Enums\UniversityCategory;
+use App\Models\UniversityFacility;
+use Filament\Actions\Action;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
@@ -18,6 +20,7 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
@@ -131,8 +134,34 @@ class UniversityForm
                                         ->description('Daftar fasilitas yang tersedia di kampus.')
                                         ->schema([
                                             CheckboxList::make('facilities')
-                                            ->relationship('facilities', 'name')    
-                                            ->label('Fasilitas Kampus')
+                                                ->label('Fasilitas Kampus')
+                                                ->relationship('facilities', 'name')
+                                                ->searchable()
+                                                ->bulkToggleable()
+                                                ->columns(2)
+                                                ->gridDirection('vertical')
+                                                ->hintAction(
+                                                    Action::make('add_facility')
+                                                        ->label('Tambah Fasilitas')
+                                                        ->icon('heroicon-m-plus')
+                                                        ->color('primary')
+                                                        ->schema([
+                                                            TextInput::make('name')
+                                                                ->label('Nama Fasilitas Baru')
+                                                                ->required(),
+
+                                                            TextInput::make('icon')
+                                                                ->label('Icon Class')
+                                                                ->placeholder('user, graduation-cap, map-pin, dll')
+                                                                ->required()
+                                                                ->helperText(new HtmlString('Cek pilihan icon di <a href="https://blade-ui-kit.com/blade-icons/" target="_blank" style="color: #primary; text-decoration: underline;">Blade Icons</a>')),
+                                                        ])
+                                                        ->action(function (array $data) {
+                                                            UniversityFacility::create($data);
+                                                        })
+                                                        ->modalHeading('Tambah Fasilitas Baru')
+                                                        ->modalWidth('md')
+                                                ),
                                         ])
                                         ->collapsible(),
                                 ]),
