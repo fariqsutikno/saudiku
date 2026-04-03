@@ -62,6 +62,15 @@ class Post extends Model
             && $this->published_at?->isFuture();
     }
 
+    public function getDisplayStatusAttribute(): PostStatus
+    {
+        if ($this->status === PostStatus::PUBLISHED && $this->published_at?->isFuture()) {
+            return PostStatus::SCHEDULED;
+        }
+
+        return $this->status;
+    }
+
     public function getMetaTitleAttribute(): string
     {
         return $this->attributes['meta_title'] ?? $this->title;

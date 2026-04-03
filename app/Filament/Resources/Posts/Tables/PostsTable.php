@@ -22,7 +22,7 @@ class PostsTable
                     ->searchable()
                     ->sortable(),
 
-                TextColumn::make('status')
+                TextColumn::make('display_status')
                     ->label('Status')
                     ->badge()
                     ->alignCenter(),

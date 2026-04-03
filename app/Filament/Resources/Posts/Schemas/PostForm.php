@@ -2,10 +2,7 @@
 
 namespace App\Filament\Resources\Posts\Schemas;
 
-use App\Enums\PostStatus;
-use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -120,17 +117,6 @@ class PostForm
                             ->schema([
                                 Section::make('Status & Publikasi')
                                     ->schema([
-                                        Select::make('status')
-                                            ->label('Status Postingan')
-                                            ->options(PostStatus::class)
-                                            ->default('draft')
-                                            ->required(),
-                                            
-                                        DateTimePicker::make('published_at')
-                                            ->label('Jadwal Tayang')
-                                            ->placeholder('Pilih waktu tayang')
-                                            ->helperText('Kosongin aja kalau mau langsung tayang pas status diubah ke Publish.'),
-                                            
                                         Toggle::make('is_featured')
                                             ->label('Artikel Pilihan (Featured)')
                                             ->helperText('Tampilin di section khusus/highlight beranda.')
@@ -145,8 +131,6 @@ class PostForm
                                             ->searchable()
                                             ->preload()
                                             ->required(),
-                                            
-                                        Hidden::make('author_id'),
                                     ]),
 
                                 Section::make('SEO & Konfigurasi')
