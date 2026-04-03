@@ -8,6 +8,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
@@ -115,11 +116,42 @@ class PostForm
                         Group::make()
                             ->columnSpan(1)
                             ->schema([
-                                Section::make('Status & Publikasi')
+                                Section::make('Informasi Post')
                                     ->schema([
+                                        TextEntry::make('author.name')
+                                            ->label('Penulis')
+                                            ->icon('heroicon-o-user-circle'),
+
+                                        Grid::make(2)
+                                            ->schema([
+                                                TextEntry::make('view_count')
+                                                    ->label('Dilihat')
+                                                    ->suffix(' kali'),
+
+                                                TextEntry::make('favorite_count_formatted')
+                                                    ->label('Disimpan')
+                                                    ->suffix(' kali'),
+
+                                                TextEntry::make('display_status')
+                                                    ->label('Status')
+                                                    ->badge(),
+        
+                                                TextEntry::make('published_at')
+                                                    ->label('Jadwal Tayang')
+                                                    ->dateTime('d M Y, H:i')
+                                                    ->placeholder('Belum dijadwalkan'),
+
+                                                TextEntry::make('created_at')
+                                                    ->label('Dibuat')
+                                                    ->dateTime('d M Y, H:i'),
+
+                                                TextEntry::make('updated_at')
+                                                    ->label('Update Terakhir')
+                                                    ->dateTime('d M Y, H:i'),
+                                            ]),
+
                                         Toggle::make('is_featured')
                                             ->label('Artikel Pilihan (Featured)')
-                                            ->helperText('Tampilin di section khusus/highlight beranda.')
                                             ->default(false),
                                     ]),
 
@@ -149,12 +181,6 @@ class PostForm
                                             ->label('Deskripsi Meta (SEO)')
                                             ->helperText('Masukkan deskripsi singkat untuk hasil pencarian Google (Saran: 150-160 karakter)')
                                             ->rows(3),
-                                            
-                                        TextInput::make('view_count')
-                                            ->label('Total Dilihat')
-                                            ->numeric()
-                                            ->default(0)
-                                            ->readOnly(),
                                     ])
                                     ->collapsible(),
                             ]),
