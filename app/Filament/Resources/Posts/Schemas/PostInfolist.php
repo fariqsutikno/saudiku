@@ -39,7 +39,7 @@ class PostInfolist
                     Section::make()
                         ->schema([
                             TextEntry::make('title')
-                                ->label('')
+                                ->label('Judul Artikel')
                                 ->size(TextSize::Large)
                                 ->weight(FontWeight::Bold)
                                 ->columnSpanFull(),
@@ -47,27 +47,27 @@ class PostInfolist
                             Grid::make(4)
                                 ->schema([
                                     TextEntry::make('author.name')
-                                        ->label('')
+                                        ->label('Penulis')
                                         ->icon('heroicon-o-user-circle')
                                         ->iconColor('primary')
                                         ->placeholder('Unknown'),
 
                                     TextEntry::make('published_at')
-                                        ->label('')
+                                        ->label('Dipublish pada')
                                         ->icon('heroicon-o-calendar-days')
                                         ->iconColor('primary')
                                         ->date('d M Y')
-                                        ->placeholder('Not published yet'),
+                                        ->placeholder('Postingan Belum Dipost'),
 
                                     TextEntry::make('view_count')
-                                        ->label('')
+                                        ->label('Jumlah Dilihat')
                                         ->icon('heroicon-o-eye')
                                         ->iconColor('primary')
                                         ->numeric()
-                                        ->suffix(' views'),
+                                        ->suffix(' kali'),
 
                                     TextEntry::make('favorite_count_formatted')
-                                        ->label('Bookmark')
+                                        ->label('Jumlah Disimpan')
                                         ->icon('heroicon-o-bookmark')
                                         ->iconColor('primary')
                                         ->numeric()
@@ -75,7 +75,7 @@ class PostInfolist
                                 ]),
 
                             TextEntry::make('excerpt')
-                                ->label('')
+                                ->label('Ringkasan Singkat')
                                 ->columnSpanFull()
                                 ->placeholder('No excerpt provided.')
                                 ->extraAttributes([
@@ -84,7 +84,7 @@ class PostInfolist
                                 ->hidden(fn ($record) => blank($record?->excerpt)),
 
                             TextEntry::make('content')
-                                ->label('')
+                                ->label('Konten')
                                 ->prose()
                                 ->markdown()
                                 ->columnSpanFull(),
@@ -103,7 +103,7 @@ class PostInfolist
                                 ->badge(),
 
                             IconEntry::make('is_featured')
-                                ->label('Featured Post')
+                                ->label('Apakah Difiturkan?')
                                 ->boolean()
                                 ->trueIcon('heroicon-o-star')
                                 ->falseIcon('heroicon-o-star')
@@ -111,7 +111,7 @@ class PostInfolist
                                 ->falseColor('gray'),
 
                             TextEntry::make('postCategory.name')
-                                ->label('Category')
+                                ->label('Kategori')
                                 ->badge()
                                 ->color('info')
                                 ->icon('heroicon-o-tag')
@@ -148,12 +148,12 @@ class PostInfolist
                         ->icon('heroicon-o-clock')
                         ->schema([
                             TextEntry::make('created_at')
-                                ->label('Created')
+                                ->label('Dibuat pada')
                                 ->dateTime('d M Y, H:i')
                                 ->icon('heroicon-o-plus-circle'),
 
                             TextEntry::make('updated_at')
-                                ->label('Last Updated')
+                                ->label('Diupdate pada')
                                 ->dateTime('d M Y, H:i')
                                 ->icon('heroicon-o-pencil-square'),
                         ]),
