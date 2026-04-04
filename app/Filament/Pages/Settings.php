@@ -16,13 +16,22 @@ use BackedEnum;
 use Filament\Schemas\Components\Section;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Str;
+use UnitEnum;
 
 class Settings extends Page implements HasForms
 {
     use InteractsWithForms;
 
+    protected static ?int $navigationSort = 61;
+    protected static string | UnitEnum | null $navigationGroup = 'Pengaturan';
     protected static string | BackedEnum | null $navigationIcon = Heroicon::Cog6Tooth;
     protected string $view = 'filament.pages.settings';
+
+    protected static ?string $modelLabel = 'Umum';
+    protected static ?string $pluralModelLabel = 'Umum';
+
+    protected static ?string $navigationLabel = 'Umum';
+    protected static ?string $title = 'Pengaturan Umum';
 
     public array $data = [];
 
