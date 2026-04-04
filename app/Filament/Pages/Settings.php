@@ -60,7 +60,7 @@ class Settings extends Page implements HasForms
     protected function resolveField($item)
     {
         return match($item->type) {
-            'image'    => FileUpload::make($item->key)->label($item->label),
+            'image'    => FileUpload::make($item->key)->label($item->label)->imageEditor(),
             'boolean'  => Toggle::make($item->key)->label($item->label),
             'textarea' => Textarea::make($item->key)->label($item->label),
             default    => TextInput::make($item->key)->label($item->label),
