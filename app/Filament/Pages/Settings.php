@@ -15,6 +15,7 @@ use App\Models\SiteSetting;
 use BackedEnum;
 use Filament\Schemas\Components\Section;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Str;
 
 class Settings extends Page implements HasForms
 {
@@ -35,13 +36,20 @@ class Settings extends Page implements HasForms
 
     public function form(Schema $form): Schema
     {
-        $groups = SiteSetting::all()
+        $groups = SiteSetting::query()
+            ->select(['id', 'key', 'type', 'group', 'label']) 
+            ->get()
             ->groupBy('group')
-            ->map(fn ($items, $group) => Section::make($group)
-                ->schema(
-                    $items->map(fn ($item) => $this->resolveField($item))->toArray()
-                )
-            )
+            ->map(function ($items, $group) {
+                return Section::make(Str::title($group))
+                    ->schema(
+                        $items->map(function ($item) {
+                            return $this->resolveField($item)->inlineLabel();
+                        })->toArray()
+                    )
+                    ->compact()
+                    ->collapsible();
+            })
             ->values()
             ->toArray();
 
