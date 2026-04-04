@@ -37,7 +37,8 @@ class Settings extends Page implements HasForms
     public function form(Schema $form): Schema
     {
         $groups = SiteSetting::query()
-            ->select(['id', 'key', 'type', 'group', 'label']) 
+            ->select(['id', 'key', 'type', 'group', 'label', 'sort_order'])
+            ->orderBy('sort_order')
             ->get()
             ->groupBy('group')
             ->map(function ($items, $group) {
